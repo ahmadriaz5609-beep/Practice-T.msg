@@ -1,0 +1,42 @@
+====================================================
+TRADINGVIEW ALERT MESSAGE (JSON format)
+====================================================
+
+Apne indicator ka alert banao aur "Message" box mein
+yeh JSON paste karo:
+
+-- BUY Signal ke liye --
+{"signal": "BUY", "ticker": "{{ticker}}", "price": "{{close}}", "sl": "APNA_SL_PRICE", "tp": "APNA_TP_PRICE", "timeframe": "{{interval}}", "time": "{{timenow}}"}
+
+-- SELL Signal ke liye --
+{"signal": "SELL", "ticker": "{{ticker}}", "price": "{{close}}", "sl": "APNA_SL_PRICE", "tp": "APNA_TP_PRICE", "timeframe": "{{interval}}", "time": "{{timenow}}"}
+
+====================================================
+WEBHOOK URL field mein yeh dalo:
+====================================================
+
+https://TUMHARI_RAILWAY_URL.railway.app/webhook?secret=meri_secret_key_123
+
+====================================================
+AGAR INDICATOR KHUD SL/TP CALCULATE KARTA HAI:
+====================================================
+
+Pine Script mein yeh variables alert message mein use karo:
+(pehle variable define karo script mein, jaise sl_price = close - atr*2)
+
+{"signal": "{{plot("Signal")}}", "ticker": "{{ticker}}", "price": "{{close}}", "sl": "{{plot("SL")}}", "tp": "{{plot("TP")}}", "timeframe": "{{interval}}", "time": "{{timenow}}"}
+
+====================================================
+EXPECTED TELEGRAM OUTPUT:
+====================================================
+
+🟢 BUY Signal
+━━━━━━━━━━━━━━━━━━
+📊 Pair:  BTCUSDT
+💰 Entry: 65420.5
+🛑 SL:    64000.0
+🎯 TP:    67500.0
+⏱ TF:    60
+🕐 Time:  2024-01-15T14:30:00+0000
+━━━━━━━━━━━━━━━━━━
+Powered by your own bot 🤖
